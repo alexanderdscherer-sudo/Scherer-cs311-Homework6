@@ -15,30 +15,30 @@ def has_cycle(graph: Dict[str, List[str]]) -> bool:
     edges (Part A, Question 4). Must work across disconnected
     components.
     """
-    all_nodes: Set[str]=set(graph.keys())
-    visited: Set[str] = set()
-    recursion_path: Set[str] = set()
+    visited: set = set()
+    rec_stack: set = set()
 
     def dfs(node: str) -> bool:
-        if node in recursion_path:
-            return True
+        if node in rec_stack:
+            return True  # Cycle detected
         if node in visited:
-            return False
+            return False  # Already processed
 
         visited.add(node)
-        recursion_path.add(node)
+        rec_stack.add(node)
 
         for neighbor in graph.get(node, []):
             if dfs(neighbor):
                 return True
 
-        recursion_path.remove(node)
+        rec_stack.remove(node)
         return False
 
-    for node in all_nodes:
+    for node in graph.keys():
         if node not in visited:
             if dfs(node):
                 return True
+
     return False
 
 
